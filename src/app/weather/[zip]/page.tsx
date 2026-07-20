@@ -19,7 +19,6 @@ export async function generateMetadata({
 
 export default async function WeatherPage({ params }: PageProps) {
   const { zip } = await params;
-
   try {
     const forecast = await getForecast(zip);
 
@@ -30,7 +29,9 @@ export default async function WeatherPage({ params }: PageProps) {
           <p className={styles.eyebrow}>5-day forecast · 3-hour steps</p>
           <h1 className={styles.place}>
             {forecast.location.name}
-            <span className={`${styles.zip} mono`}>{forecast.location.zip}</span>
+            <span className={`${styles.zip} mono`}>
+              {forecast.location.zip}
+            </span>
           </h1>
         </header>
 
@@ -61,8 +62,8 @@ function ForecastError({ zip, error }: { zip: string; error: unknown }) {
   const message = isBadZip
     ? `We couldn't find a US location for ZIP ${zip}. Check the digits and try again.`
     : isUpstream
-      ? "The weather service didn't respond. This is usually temporary."
-      : "Something went wrong loading this forecast.";
+    ? "The weather service didn't respond. This is usually temporary."
+    : "Something went wrong loading this forecast.";
 
   return (
     <main className="page">

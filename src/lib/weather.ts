@@ -129,8 +129,8 @@ function groupIntoDays(raw: RawForecastResponse): ForecastDay[] {
     }
     bucket.slots.push(toSlot(item, time_zone));
   }
-  console.log("buckets", buckets.entries());
-  return [...buckets.entries()].map(([key, { label, slots }]) => {
+
+  return [...buckets.entries()].slice(0, 5).map(([key, { label, slots }]) => {
     const temps = slots.map((s) => s.tempF);
     return {
       key,
