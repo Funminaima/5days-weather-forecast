@@ -1,10 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import { ForecastSlot as Slot } from "@/lib/types";
 import styles from "./Forecast.module.css";
+import { useTemperatureUnit } from "./TemperatureUnitContext";
+import { formatTemp } from "@/lib/units";
 
 export default function ForecastSlot({ slot }: { slot: Slot }) {
+  const { unit } = useTemperatureUnit();
+  const period = slot.icon.endsWith("n") ? "night" : "day";
+
   return (
-    <li className={styles.slot}>
+    <li className={styles.slot} data-period={period}>
       <span className={`${styles.slotTime} mono`}>{slot.timeLabel}</span>
       <Image
         className={styles.icon}
@@ -13,12 +20,12 @@ export default function ForecastSlot({ slot }: { slot: Slot }) {
         width={64}
         height={64}
       />
-      <span className={`${styles.temp} mono`}>{slot.tempF}&deg;</span>
+      <span className={`${styles.temp} mono`}>{formatTemp(slot.tempF, unit)}</span>
       <span className={styles.desc}>{slot.description}</span>
       <dl className={styles.meta}>
         <div>
           <dt>Feels</dt>
-          <dd className="mono">{slot.feelsLikeF}&deg;</dd>
+          <dd className="mono">{formatTemp(slot.feelsLikeF, unit)}</dd>
         </div>
         <div>
           <dt>Rain</dt>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ForecastDay from "@/components/ForecastDay";
+import UnitToggle from "@/components/UnitToggle";
+import { TemperatureUnitProvider } from "@/components/TemperatureUnitContext";
 import { getForecast } from "@/lib/weather";
 import { ForecastFetchError, InvalidZipError } from "@/lib/types";
 import styles from "./page.module.css";
@@ -23,24 +25,29 @@ export default async function WeatherPage({ params }: PageProps) {
     const forecast = await getForecast(zip);
 
     return (
-      <main className="page">
-        <BackLink />
-        <header className={`${styles.header} reveal`}>
-          <p className={styles.eyebrow}>5-day forecast · 3-hour steps</p>
-          <h1 className={styles.place}>
-            {forecast.location.name}
-            <span className={`${styles.zip} mono`}>
-              {forecast.location.zip}
-            </span>
-          </h1>
-        </header>
+      <TemperatureUnitProvider>
+        <main className="page">
+          <BackLink />
+          <header className={`${styles.header} reveal`}>
+            <p className={styles.eyebrow}>5-day forecast · 3-hour steps</p>
+            <div className={styles.placeRow}>
+              <h1 className={styles.place}>
+                {forecast.location.name}
+                <span className={`${styles.zip} mono`}>
+                  {forecast.location.zip}
+                </span>
+              </h1>
+              <UnitToggle />
+            </div>
+          </header>
 
-        <div className="reveal">
-          {forecast.days.map((day) => (
-            <ForecastDay key={day.key} day={day} />
-          ))}
-        </div>
-      </main>
+          <div className="reveal">
+            {forecast.days.map((day) => (
+              <ForecastDay key={day.key} day={day} />
+            ))}
+          </div>
+        </main>
+      </TemperatureUnitProvider>
     );
   } catch (err) {
     return <ForecastError zip={zip} error={err} />;
