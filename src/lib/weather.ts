@@ -116,35 +116,25 @@ function toSlot(raw: RawForecastSlot, tzOffset: number): ForecastSlot {
 }
 
 function groupIntoDays(raw: RawForecastResponse): ForecastDay[] {
-  const timeZone = raw.city.timezone;
+  const time_zone = raw.city.timezone;
+  const buckets = new Map<string, { label: string; slots: ForecastSlot[] }>();
 
-  // Turn every raw entry into a clean slot, and tag it with its day.
-  const slotsWithDay = raw.list.map((item) => {
-    const local = toLocalWallClock(item.dt, timeZone);
-    return {
-      key: dayKey(local),
-      label: dayLabel(local),
-      slot: toSlot(item, timeZone),
-    };
-  });
-
-  // Collect the unique days, in the order they first appear.
-  const dayKeys: string[] = [];
-  for (const entry of slotsWithDay) {
-    if (!dayKeys.includes(entry.key)) {
-      dayKeys.push(entry.key);
+  for (const item of raw.list) {
+    const local = toLocalWallClock(item.dt, time_zone);
+    const key = dayKey(local);
+    let bucket = buckets.get(key);
+    if (!bucket) {
+      bucket = { label: dayLabel(local), slots: [] };
+      buckets.set(key, bucket);
     }
+    bucket.slots.push(toSlot(item, time_zone));
   }
-
-  // For each day, gather its slots and work out the high and low.
-  return dayKeys.map((key) => {
-    const entriesForDay = slotsWithDay.filter((entry) => entry.key === key);
-    const slots = entriesForDay.map((entry) => entry.slot);
+  console.log("buckets", buckets.entries());
+  return [...buckets.entries()].map(([key, { label, slots }]) => {
     const temps = slots.map((s) => s.tempF);
-
     return {
       key,
-      label: entriesForDay[0].label,
+      label,
       highF: Math.max(...temps),
       lowF: Math.min(...temps),
       slots,
