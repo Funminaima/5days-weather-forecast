@@ -79,6 +79,7 @@
 
 .slot[data-period="night"] {
   background: var(--surface-night);
+  border-color: color-mix(in srgb, var(--border), var(--rain) 35%);
 }
 
 .slotTime {

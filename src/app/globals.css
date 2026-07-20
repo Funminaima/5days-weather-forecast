@@ -14,8 +14,8 @@
   --accent-ink: #7a4d08;
   --rain: #3f6f93; /* precipitation */
   --shadow: 0 1px 2px rgba(43, 38, 34, 0.06), 0 8px 24px rgba(43, 38, 34, 0.08);
-  --surface-day: var(--surface);
-  --surface-night: color-mix(in srgb, var(--surface), var(--ink) 12%);
+  --surface-day: color-mix(in srgb, var(--surface), var(--accent) 10%);
+  --surface-night: color-mix(in srgb, var(--surface), var(--rain) 28%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,8 +31,8 @@
     --accent-ink: #f8e7c6;
     --rain: #9ec6df;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 28px rgba(0, 0, 0, 0.28);
-    --surface-day: color-mix(in srgb, var(--surface), white 8%);
-    --surface-night: var(--surface);
+    --surface-day: color-mix(in srgb, var(--surface), var(--accent) 22%);
+    --surface-night: color-mix(in srgb, var(--surface), black 30%);
   }
 }
 
