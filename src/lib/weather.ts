@@ -27,8 +27,7 @@ function apiKey(): string {
 }
 
 // Geocode rather than passing the zip to the forecast endpoint directly:
-// zip lookups on the weather endpoints are deprecated, and this gives us a
-// clean place name plus a real 404 for unknown zips.
+
 async function geocodeZip(zip: string): Promise<GeoZipResponse> {
   const res = await fetch(`${GEO_URL}?zip=${zip},US&appid=${apiKey()}`, {
     cache: "no-store",
