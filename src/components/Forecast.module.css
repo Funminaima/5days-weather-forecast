@@ -1,0 +1,139 @@
+/* ---- Day section ---- */
+.day {
+  margin-top: 2rem;
+}
+
+.dayHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dayLabel {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.range {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 1.05rem;
+}
+
+.high {
+  font-weight: 600;
+}
+
+.low {
+  color: var(--ink-soft);
+}
+
+.rangeSep {
+  color: var(--ink-soft);
+  opacity: 0.5;
+}
+
+/* ---- Scrollable row of slots ---- */
+.slotRow {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0.25rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 140px;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.slotRow::-webkit-scrollbar {
+  height: 8px;
+}
+
+.slotRow::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+/* ---- Slot card ---- */
+.slot {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.15rem;
+  padding: 0.85rem 0.6rem 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.slotTime {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+  margin: -0.25rem 0;
+}
+
+.temp {
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.desc {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-transform: capitalize;
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+}
+
+.meta {
+  margin: 0.4rem 0 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.meta div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.meta dt {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.meta dd {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.meta dd[data-rain] {
+  color: var(--rain);
+  font-weight: 600;
+}
