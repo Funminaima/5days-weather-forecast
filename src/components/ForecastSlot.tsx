@@ -8,9 +8,10 @@ import { formatTemp } from "@/lib/units";
 
 export default function ForecastSlot({ slot }: { slot: Slot }) {
   const { unit } = useTemperatureUnit();
+  const period = slot.icon.endsWith("n") ? "night" : "day";
 
   return (
-    <li className={styles.slot}>
+    <li className={styles.slot} data-period={period}>
       <span className={`${styles.slotTime} mono`}>{slot.timeLabel}</span>
       <Image
         className={styles.icon}
